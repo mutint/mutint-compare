@@ -63,7 +63,7 @@ it starts with the UTF-8 byte-order mark Excel takes as the sign to read it as U
 *Formatted table (HTML)* is a single file that looks like the table on this page, colours
 and shading intact, and keeps them when opened in Excel (a frequency is a number on a shaded
 cell there, since a spreadsheet cannot draw a bar); *Graphical table (SVG)* is a vector
-drawing for a figure. Compare remembers your three choices.
+drawing for a figure, and *Graphical table (PNG)* is that drawing as an image. Compare remembers your three choices.
 
 ## Examples
 
