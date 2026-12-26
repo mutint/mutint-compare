@@ -4,12 +4,15 @@ These can only run in an assembled project. mutint-core has no plugin discovery 
 so `./mutint test` cannot reach this file -- run it as `./mutint test mutint_compare`.
 """
 
+import re
+
 from django.contrib.auth.models import User
 from django.test import TestCase
 
 from mutint_experiment.models import (
     Experiment, Population, Project,
 )
+from mutint_sample.tests.second_caller import SecondCallerMixin
 from mutint_sample.models import Mutation, MutationCall, Sample
 
 PAGE = "/compare/"
@@ -266,3 +269,13 @@ class CompareTestCase(TestCase):
 
         self.assertIn("1,000", html)
         self.assertIn("thrA", html)
+
+
+class SecondCallerTestCase(SecondCallerMixin, TestCase):
+    setUp = CompareTestCase.setUp
+
+    def answers(self):
+        response = self.client.get(PAGE, {"experiment_id": self.experiment.id})
+        html = response.content.decode()
+        self.assertIn("thrA", html)
+        return re.sub(r'csrf[^>]*>', "", html[html.index("mutation-matrix"):])
