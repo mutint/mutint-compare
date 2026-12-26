@@ -275,7 +275,20 @@ class SecondCallerTestCase(SecondCallerMixin, TestCase):
     setUp = CompareTestCase.setUp
 
     def answers(self):
+        """What the page shows before a reader hides anybody. The rest of what it is sent is who
+        said so, which another caller does change."""
         response = self.client.get(PAGE, {"experiment_id": self.experiment.id})
-        html = response.content.decode()
-        self.assertIn("thrA", html)
-        return re.sub(r'csrf[^>]*>', "", html[html.index("mutation-matrix"):])
+        self.assertIn("thrA", response.content.decode())
+        matrix = response.context["matrix"]
+        shown = []
+        for row in matrix.rows:
+            cells = []
+            for cell in row["samples"]:
+                if cell and "c" in cell:
+                    # What the browser takes from what every caller said is what the server
+                    # counted.
+                    said = next(word for word in cell["c"] if word[4] in ("", "k"))
+                    self.assertEqual(cell["f"], said[1] or "\u2713")
+                cells.append(cell and [cell["f"], cell["s"], cell["p"]])
+            shown.append([row["id"], row["gene"], cells])
+        return [shown, [sample.label for sample in matrix.samples]]

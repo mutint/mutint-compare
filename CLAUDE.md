@@ -14,7 +14,7 @@ included and flagged -- and two `ClientSet`s, and that is all it decides. Core's
 applies the reader's frequency range, hides columns by sample, population, treatment, type and time,
 draws or drops the ancestral rows, and asks this plugin's rules what the two sets hold, on
 every change; see **Compare decides in the browser** in `mutint-core/CLAUDE.md`. So hiding a
-population changes what converged at once: the sets are always decided over the table the
+population changes what converged at once, and so does hiding a caller on the Callers tab: the sets are always decided over the table the
 reader is looking at. The Filter tab -- rules over the columns, shared with the per-sample
 Mutations page -- is core's too, and filters the rows shown without touching what the sets
 hold, as hiding a mutation type does.
