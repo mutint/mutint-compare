@@ -61,10 +61,7 @@ def mutation_table(request):
                                                    safe_filename(experiment.name)))
 
         context.update({
-            "experiment_name": experiment.name,
-            "experiment_id": experiment.id,
-            "project_name": experiment.project.name,
-            "project_id": experiment.project.id,
+            **experiment.experiment_context(),
             "title": experiment.name + " Mutations",
             "template_header": "Compare",
             "matrix": matrix,
